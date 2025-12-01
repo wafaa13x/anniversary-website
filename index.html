@@ -1,0 +1,736 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy One Year Anniversary Baby</title>
+    <!-- Google Fonts -->
+    <link href="https://fonts.googleapis.com/css2?family=Great+Vibes&family=Playfair+Display&family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+    <style>
+        body {
+            margin: 0;
+            background-color: #ffd1dc; /* baby pink */
+            color: #333;
+            text-align: center;
+            font-family: 'Playfair Display', serif;
+            padding-bottom: 30px;
+        }
+        h1 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 3.2em;
+            margin-top: 40px;
+            color: #d44d5c; /* romantic rose */
+            letter-spacing: 1px;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.1);
+        }
+        .quote-box {
+            margin: 30px auto;
+            width: 80%;
+            max-width: 500px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.85);
+            border: 2px solid #d44d5c;
+            border-radius: 14px;
+            min-height: 120px;
+            font-size: 1.2em;
+            color: #333;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+            transition: opacity 0.6s ease-in-out;
+        }
+        button {
+            background: #d44d5c;
+            color: white;
+            border: 2px solid #d44d5c;
+            border-radius: 8px;
+            padding: 12px 24px;
+            margin: 10px;
+            cursor: pointer;
+            font-size: 1em;
+            font-family: 'Poppins', sans-serif;
+            transition: 0.3s;
+        }
+        button:hover {
+            background: white;
+            color: #d44d5c;
+            transform: scale(1.05);
+        }
+        .playlist-btn {
+            background: #ff4d6d;
+            border-color: #ff4d6d;
+        }
+        .playlist-btn:hover {
+            background: white;
+            color: #ff4d6d;
+        }
+        .video-section {
+            margin: 40px auto;
+            width: 90%;
+            max-width: 800px;
+            padding: 30px;
+            background: rgba(255, 255, 255, 0.95);
+            border: 2px solid #d44d5c;
+            border-radius: 12px;
+            box-shadow: 0 6px 20px rgba(0,0,0,0.1);
+        }
+        .section-title {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.5em;
+            color: #d44d5c;
+            margin-bottom: 20px;
+        }
+        .instruction {
+            background: #fff9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 15px 0;
+            border: 1px dashed #d44d5c;
+            font-size: 1.1em;
+            color: #d44d5c;
+        }
+        .video-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 3px solid #ffb6c1;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .video-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+        }
+        .footer {
+            margin-top: 30px;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.5em;
+            color: #d44d5c;
+        }
+        .watermark {
+            position: fixed;
+            bottom: 10px;
+            right: 15px;
+            opacity: 0.4;
+            font-family: 'Great Vibes', cursive;
+            font-size: 1.1em;
+            color: #d44d5c;
+        }
+        /* Modal styles */
+        .modal {
+            display: none;
+            position: fixed;
+            z-index: 100;
+            left: 0;
+            top: 0;
+            width: 100%;
+            height: 100%;
+            background-color: rgba(0, 0, 0, 0.85);
+            overflow-y: auto;
+        }
+        .modal-content {
+            position: relative;
+            margin: 2% auto;
+            width: 90%;
+            max-width: 800px;
+            background: white;
+            border: 2px solid #d44d5c;
+            border-radius: 12px;
+            padding: 30px;
+        }
+        .close {
+            position: absolute;
+            right: 20px;
+            top: 10px;
+            color: #d44d5c;
+            font-size: 35px;
+            cursor: pointer;
+            z-index: 101;
+        }
+        .close:hover {
+            color: #ff4d6d;
+        }
+        .playlist-container {
+            margin-top: 25px;
+        }
+        .playlist-item {
+            background: #ffebee;
+            border-radius: 10px;
+            padding: 20px;
+            margin-bottom: 15px;
+            border: 2px solid #ffb6c1;
+            transition: all 0.3s;
+            text-align: left;
+            position: relative;
+            display: flex;
+            align-items: center;
+            gap: 15px;
+            cursor: pointer;
+        }
+        .playlist-item:hover {
+            transform: translateX(5px);
+            box-shadow: 0 5px 15px rgba(0,0,0,0.1);
+            background: #ffe6e6;
+        }
+        .playlist-item.playing {
+            background: #ffd6d6;
+            border-color: #ff4d6d;
+            box-shadow: 0 0 15px rgba(255, 77, 109, 0.3);
+        }
+        .song-number {
+            background: #d44d5c;
+            color: white;
+            width: 35px;
+            height: 35px;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: bold;
+            font-size: 1.1em;
+            flex-shrink: 0;
+        }
+        .playing .song-number {
+            background: #ff4d6d;
+            animation: pulse 1.5s infinite;
+        }
+        .song-info {
+            flex-grow: 1;
+        }
+        .song-title {
+            font-weight: 600;
+            color: #d44d5c;
+            font-size: 1.2em;
+            margin-bottom: 3px;
+        }
+        .playing .song-title {
+            color: #ff4d6d;
+        }
+        .song-artist {
+            color: #666;
+            font-size: 0.9em;
+        }
+        .play-button {
+            background: #d44d5c;
+            color: white;
+            border: none;
+            border-radius: 5px;
+            padding: 10px 15px;
+            cursor: pointer;
+            font-size: 0.9em;
+            transition: 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 5px;
+            flex-shrink: 0;
+            min-width: 80px;
+            justify-content: center;
+        }
+        .play-button:hover {
+            background: #ff4d6d;
+        }
+        .playing .play-button {
+            background: #ff4d6d;
+        }
+        .playlist-header {
+            text-align: center;
+            margin-bottom: 30px;
+        }
+        .playlist-header h3 {
+            font-family: 'Great Vibes', cursive;
+            font-size: 2.2em;
+            color: #d44d5c;
+            margin-bottom: 10px;
+        }
+        .playlist-count {
+            background: #ffebee;
+            padding: 5px 15px;
+            border-radius: 20px;
+            display: inline-block;
+            color: #d44d5c;
+            font-weight: 600;
+        }
+        .playlist-description {
+            margin: 15px 0;
+            color: #666;
+            font-style: italic;
+        }
+        .heart {
+            color: #ff4d6d;
+            animation: pulse 1.5s infinite;
+            display: inline-block;
+        }
+        @keyframes pulse {
+            0% { transform: scale(1); }
+            50% { transform: scale(1.1); }
+            100% { transform: scale(1); }
+        }
+        .video-note {
+            margin-top: 20px;
+            font-style: italic;
+            color: #666;
+            padding: 10px;
+            background: #fff0f0;
+            border-radius: 8px;
+            border-left: 4px solid #ff4d6d;
+        }
+        .playlist-instruction {
+            background: #fff9f9;
+            padding: 15px;
+            border-radius: 8px;
+            margin: 20px 0;
+            border: 1px dashed #d44d5c;
+            color: #d44d5c;
+            font-size: 0.9em;
+            text-align: center;
+        }
+        .youtube-player {
+            margin: 30px 0;
+            padding: 20px;
+            background: #ffebee;
+            border-radius: 10px;
+            border: 2px solid #ffb6c1;
+        }
+        .now-playing {
+            font-size: 1.2em;
+            color: #d44d5c;
+            margin-bottom: 20px;
+            font-weight: 600;
+            text-align: center;
+        }
+        .current-song {
+            color: #ff4d6d;
+            font-weight: bold;
+        }
+        .youtube-wrapper {
+            position: relative;
+            width: 100%;
+            padding-bottom: 56.25%; /* 16:9 Aspect Ratio */
+            height: 0;
+            overflow: hidden;
+            border-radius: 10px;
+            margin-top: 20px;
+            border: 3px solid #ffb6c1;
+            box-shadow: 0 4px 15px rgba(0,0,0,0.1);
+        }
+        .youtube-wrapper iframe {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            border: none;
+        }
+        .song-controls {
+            margin-top: 20px;
+            display: flex;
+            justify-content: center;
+            gap: 15px;
+        }
+        .control-btn {
+            background: #d44d5c;
+            color: white;
+            border: none;
+            border-radius: 50%;
+            width: 50px;
+            height: 50px;
+            font-size: 1.2em;
+            cursor: pointer;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            transition: 0.3s;
+        }
+        .control-btn:hover {
+            background: #ff4d6d;
+            transform: scale(1.1);
+        }
+        .playlist-note {
+            margin-top: 20px;
+            padding: 15px;
+            background: #fff0f0;
+            border-radius: 8px;
+            color: #666;
+            font-size: 0.9em;
+            border-left: 4px solid #ff4d6d;
+        }
+    </style>
+</head>
+<body>
+    <h1>Happy One Year Anniversary Baby 💖</h1>
+    <div class="quote-box" id="quoteBox">Hassan my love, you mean everything to me 💞</div>
+    <button onclick="showQuote('happy')">💖 Happy Quotes for my man</button>
+    <button onclick="showQuote('sad')">💌 For When You Need Comfort</button>
+    <button class="playlist-btn" onclick="openPlaylistModal()">🎵 Our Special Playlist (10 Songs)</button>
+    
+    <!-- Our One Year Anniversary Video -->
+    <div class="video-section">
+        <h2 class="section-title">🎥 Our One Year Anniversary Video 💕</h2>
+        <div class="instruction">
+            💡 <strong>Watch our special anniversary video!</strong><br>
+            I've added "Keep On Loving You" as the soundtrack - our beautiful memories with our song 🎬💖
+        </div>
+        <div class="video-wrapper">
+            <iframe id="anniversaryVideo" src="https://drive.google.com/file/d/1MpKy5pU_YdywpayvmXHuNnGC1x1iBFpl/preview" allow="autoplay; encrypted-media; fullscreen" allowfullscreen>
+            </iframe>
+        </div>
+        <div class="video-note">
+            🎵 Music: "Keep On Loving You" by Cigarettes After Sex<br>
+            💕 All our special moments together in one video
+        </div>
+    </div>
+    
+    <div class="footer">and this is just the beginning…</div>
+    <div class="watermark">Made with love 💝</div>
+    
+    <!-- Modal for Playlist -->
+    <div id="playlistModal" class="modal">
+        <div class="modal-content">
+            <span class="close" onclick="closePlaylistModal()">&times;</span>
+            <div class="playlist-header">
+                <h3>💕 Our Special Playlist 💕</h3>
+                <div class="playlist-count">10 Songs That Remind Me of Us</div>
+                <div class="playlist-description">
+                    A collection of songs that remind me of every special moment with you
+                </div>
+            </div>
+            <div class="playlist-instruction">
+                💡 <strong>Click any song to play it!</strong><br>
+                Each song will play in the YouTube player below 💫
+            </div>
+            
+            <!-- YouTube Player -->
+            <div class="youtube-player" id="youtubePlayer">
+                <div class="now-playing">
+                    Now Playing: <span id="currentSong" class="current-song">Select a song to play</span>
+                </div>
+                <div class="youtube-wrapper" id="youtubeWrapper">
+                    <iframe id="youtubeFrame" src="" frameborder="0" allow="accelerometer; autoplay; clipboard-write; encrypted-media; gyroscope; picture-in-picture" allowfullscreen></iframe>
+                </div>
+                <div class="song-controls">
+                    <button class="control-btn" onclick="previousSong()">⏮️</button>
+                    <button class="control-btn" onclick="playVideo()">▶️</button>
+                    <button class="control-btn" onclick="stopVideo()">⏹️</button>
+                    <button class="control-btn" onclick="nextSong()">⏭️</button>
+                </div>
+                <div class="playlist-note">
+                    💡 <strong>Tip:</strong> You can minimize the video to just listen to the audio, or watch the music video!
+                </div>
+            </div>
+            
+            <!-- Playlist Songs List -->
+            <div class="playlist-container" id="playlistContainer">
+                <!-- Songs will be loaded dynamically -->
+            </div>
+            <div style="margin-top: 30px; text-align: center; color: #666; font-style: italic;">
+                Every song reminds me of a special moment with you <span class="heart">💖</span>
+            </div>
+        </div>
+    </div>
+    
+    <script>
+        // Updated quotes directed to boyfriend Hassan
+        const happyQuotes = [
+            "Hassan, you make my heart smile every single day.",
+            "Happiness is having you as my boyfriend.",
+            "You're my favorite reason to smile, my love.",
+            "With you, everything feels right in the world.",
+            "You're my sunshine even on cloudy days.",
+            "I still get butterflies when I see you, Hassan.",
+            "You light up my world like no one else.",
+            "Every moment with you is absolute perfection.",
+            "I make my favorite memories with you.",
+            "You're my happy place, always and forever.",
+            "Love looks so good on us, babe.",
+            "Your smile brightens even my darkest days.",
+            "Life is infinitely better with you in it.",
+            "You're my heart's home, Hassan.",
+            "You make me believe in true love.",
+            "You're my today and all of my tomorrows.",
+            "I fall for you more every single day.",
+            "You make my soul shine with happiness.",
+            "You're the best part of my day, every day.",
+            "You make my world beautiful just by being in it.",
+            "I love your scent - it's my favorite.",
+            "My heart beats happier with you by my side.",
+            "You're my forever mood, Hassan.",
+            "You're the reason my heart feels so warm.",
+            "Loving you is my favorite thing to do.",
+            "You're my daily dose of joy and happiness.",
+            "You show me love in its purest form.",
+            "You make life taste so much sweeter.",
+            "You're my calm and my chaos, perfectly balanced.",
+            "I choose you, every single day, without hesitation.",
+            "You're my reason to live and love.",
+            "You make me want to be a better person.",
+            "You're my handsome prince, always.",
+            "Every second with you is precious and felt deeply.",
+            "You're my favorite chapter in this life's story.",
+            "Your voice is my heart's favorite sound.",
+            "You make love feel so easy and natural.",
+            "You're my person, always and forever.",
+            "I love when you talk, it's my favorite sound.",
+            "You make all my dreams feel real.",
+            "I'm completely addicted to you, in the best way.",
+            "I see my happiness reflected in your eyes.",
+            "You make life glow with your presence.",
+            "I love your thoughtful mind and beautiful heart.",
+            "You're the melody to my heart's song.",
+            "You're my paradise partner forever, inshaAllah.",
+            "Your eyes are absolutely captivating.",
+            "You make me feel lucky every single day.",
+            "You're the best part of my story, Hassan.",
+            "You're my happily ever after, without a doubt."
+        ];
+        
+        const sadQuotes = [
+            "No storm lasts forever, my love — we'll find the sun again together.",
+            "Even on our hardest days, my love for you never wavers.",
+            "We've got this, babe. Like we always do.",
+            "You're never alone — I'm always right here with you.",
+            "We may bend, but we never break, Hassan.",
+            "Every argument ends, but our love stays strong forever.",
+            "I love you through every high and every low.",
+            "You and I are stronger than any disagreement.",
+            "It's okay to feel sad, my love — I'll hold you until you smile again.",
+            "We're learning and growing, and still choosing each other every day.",
+            "Even distance or silence can't change what's real between us.",
+            "You're my favorite 'always and forever,' Hassan.",
+            "This too shall pass — and we'll laugh about it later.",
+            "You're worth every difficult moment, my love.",
+            "My love for you doesn't fade — it only deepens with time.",
+            "We've made it through worse and came out stronger.",
+            "No matter how tough today feels, tomorrow brings new hope.",
+            "I'll always fight for us, for what we have.",
+            "You're my home, even when we're not feeling okay.",
+            "Our love is too strong to ever lose its way.",
+            "One bad moment can't erase all our beautiful memories.",
+            "Take a deep breath, my love — we'll find our way back to peace.",
+            "You're the calm after my chaos, always.",
+            "Even when we disagree, I still choose you, Hassan.",
+            "I love you on your sad days too, maybe even more.",
+            "Let's not let today make us forget all our beautiful yesterdays.",
+            "You're allowed to cry; I'll be the arms that hold you tight.",
+            "We're two imperfect people who never stop trying for each other.",
+            "It's okay to pause — love doesn't disappear in silence.",
+            "You don't have to be okay for me to stay by your side.",
+            "Our hearts speak even when our words don't.",
+            "You're still my favorite person, no matter what's happening.",
+            "We're not broken — we're just beautifully human.",
+            "Hard times don't scare me when I have you by my side.",
+            "You and I are worth every effort, always.",
+            "I'm sorry for any hurt, but I'll never stop loving you.",
+            "We've built something too beautiful to ever lose.",
+            "It's us against the problem, not us against each other.",
+            "You can always lean on me, my love. Always.",
+            "Love isn't perfect, but it's real — and ours is incredibly strong.",
+            "We'll turn this hurt into deeper understanding.",
+            "I believe in us — even when it feels hard.",
+            "You're my forever, even when things feel messy.",
+            "Every love story has rough pages — ours is still my favorite book.",
+            "The bad days don't define who we are together.",
+            "I'll love you quietly when words don't seem to help.",
+            "You are my peace, even when we're navigating storms.",
+            "We'll be okay — we always find our way back to each other.",
+            "My heart doesn't leave, even when my mind struggles.",
+            "No matter what happens, you're my person. Always."
+        ];
+        
+        // FINAL CORRECTED PLAYLIST WITH ALL 10 SONGS
+        const playlistSongs = [
+            {
+                title: "Lovesong",
+                artist: "Adele",
+                youtubeId: "naUqWQ-of6o"
+            },
+            {
+                title: "Fallen Star",
+                artist: "The Neighbourhood", 
+                youtubeId: "54kTO17-j_0"
+            },
+            {
+                title: "Him & I",
+                artist: "G-Eazy & Halsey",
+                youtubeId: "SA7AIQw-7Ms"
+            },
+            {
+                title: "Keep On Loving You",
+                artist: "Cigarettes After Sex",
+                youtubeId: "PDJPpG8e4n4"
+            },
+            {
+                title: "Keep Your Eyes On Me Boy", 
+                artist: "Nessa Barrett",
+                youtubeId: "v53WTK1b3cc"
+            },
+            {
+                title: "NIGHTS LIKE THIS",
+                artist: "The Kid LAROI",
+                youtubeId: "56oZ7C8Cn6k" // From: https://youtu.be/56oZ7C8Cn6k?si=p1laPAcSwGOybKqw
+            },
+            {
+                title: "Sex, Drugs, Etc.",
+                artist: "Beach Weather",
+                youtubeId: "FgS1b2nU8AQ" // From: https://youtu.be/FgS1b2nU8AQ?si=kbFUmJdlP04vAddt
+            },
+            {
+                title: "The Beach",
+                artist: "The Neighbourhood",
+                youtubeId: "DujKJ1OaLQE" // From: https://youtu.be/DujKJ1OaLQE?si=7w-0758H7wkxxPFs
+            },
+            {
+                title: "You're All I Want",
+                artist: "Cigarettes After Sex",
+                youtubeId: "BZ6D9SEvBHs" // From: https://youtu.be/BZ6D9SEvBHs?si=yX0Te8Gt0lyqQU-w
+            },
+            {
+                title: "Shameless",
+                artist: "The Weeknd",
+                youtubeId: "polycpBREYA" // From: https://youtu.be/polycpBREYA?si=mM9GcaiYTJf6apSJ
+            }
+        ];
+        
+        let currentSongIndex = -1;
+        
+        function showQuote(type) {
+            const quoteBox = document.getElementById("quoteBox");
+            const list = type === "happy" ? happyQuotes : sadQuotes;
+            const random = list[Math.floor(Math.random() * list.length)];
+            
+            quoteBox.style.opacity = 0;
+            setTimeout(() => {
+                quoteBox.innerText = random;
+                quoteBox.style.opacity = 1;
+            }, 300);
+        }
+        
+        function openPlaylistModal() {
+            document.getElementById("playlistModal").style.display = "block";
+            loadPlaylist();
+        }
+        
+        function closePlaylistModal() {
+            document.getElementById("playlistModal").style.display = "none";
+            // Stop video when closing modal
+            const iframe = document.getElementById('youtubeFrame');
+            iframe.src = "";
+            currentSongIndex = -1;
+            resetPlayingState();
+        }
+        
+        function loadPlaylist() {
+            const container = document.getElementById('playlistContainer');
+            container.innerHTML = '';
+            
+            playlistSongs.forEach((song, index) => {
+                const songElement = document.createElement('div');
+                songElement.className = 'playlist-item';
+                songElement.id = `song-${index}`;
+                songElement.onclick = () => playSong(index);
+                songElement.innerHTML = `
+                    <div class="song-number">${index + 1}</div>
+                    <div class="song-info">
+                        <div class="song-title">${song.title}</div>
+                        <div class="song-artist">${song.artist}</div>
+                    </div>
+                    <button class="play-button" onclick="playSong(${index})">
+                        ▶️ Play
+                    </button>
+                `;
+                container.appendChild(songElement);
+            });
+        }
+        
+        function playSong(index) {
+            const song = playlistSongs[index];
+            
+            // Update UI
+            updateNowPlaying(song.title, song.artist);
+            highlightSong(index);
+            
+            // Update YouTube iframe - using embed URL with autoplay
+            const youtubeUrl = `https://www.youtube.com/embed/${song.youtubeId}?autoplay=1&controls=1&modestbranding=1&rel=0`;
+            document.getElementById('youtubeFrame').src = youtubeUrl;
+            
+            currentSongIndex = index;
+        }
+        
+        function playVideo() {
+            if (currentSongIndex >= 0) {
+                const song = playlistSongs[currentSongIndex];
+                const youtubeUrl = `https://www.youtube.com/embed/${song.youtubeId}?autoplay=1&controls=1`;
+                document.getElementById('youtubeFrame').src = youtubeUrl;
+            }
+        }
+        
+        function stopVideo() {
+            document.getElementById('youtubeFrame').src = "";
+            resetPlayingState();
+            updateNowPlaying("Select a song to play", "");
+        }
+        
+        function previousSong() {
+            if (currentSongIndex > 0) {
+                playSong(currentSongIndex - 1);
+            } else if (playlistSongs.length > 0) {
+                playSong(playlistSongs.length - 1); // Go to last song
+            }
+        }
+        
+        function nextSong() {
+            if (currentSongIndex < playlistSongs.length - 1) {
+                playSong(currentSongIndex + 1);
+            } else if (playlistSongs.length > 0) {
+                playSong(0); // Go to first song
+            }
+        }
+        
+        function updateNowPlaying(title, artist) {
+            document.getElementById('currentSong').textContent = `${title} - ${artist}`;
+        }
+        
+        function highlightSong(index) {
+            document.querySelectorAll('.playlist-item').forEach(item => {
+                item.classList.remove('playing');
+            });
+            
+            document.querySelectorAll('.play-button').forEach(button => {
+                button.textContent = '▶️ Play';
+            });
+            
+            const currentSongElement = document.getElementById(`song-${index}`);
+            if (currentSongElement) {
+                currentSongElement.classList.add('playing');
+                currentSongElement.querySelector('.play-button').textContent = '⏸️ Playing';
+            }
+        }
+        
+        function resetPlayingState() {
+            document.querySelectorAll('.playlist-item').forEach(item => {
+                item.classList.remove('playing');
+            });
+            document.querySelectorAll('.play-button').forEach(button => {
+                button.textContent = '▶️ Play';
+            });
+        }
+        
+        // Close modal when clicking outside
+        window.onclick = function(event) {
+            const modal = document.getElementById('playlistModal');
+            if (event.target == modal) {
+                closePlaylistModal();
+            }
+        };
+        
+        // Initialize when page loads
+        window.onload = function() {
+            console.log("Anniversary website loaded!");
+            loadPlaylist();
+        };
+    </script>
+</body>
+</html>
